@@ -20,11 +20,12 @@ Phantom 1 元机场的天蝎座套餐月付 **1 元**，提供 **100G 月流量*
 
 ## 注册与使用入口
 
-**[注册 Phantom →](https://pin.dianping.men/auth/register?code=vyMwqgOF)** · **[打开控制台 →](https://pin.dianping.men/app/dashboard)**
+**[立即注册 Phantom →](https://airport.trade/phantom)** · **[官网入口 →](https://airport.trade/phantom/official)** · **[打开控制台 →](https://pin.dianping.men/app/dashboard)**
 
 | 入口 | 地址 | 用途 |
 | --- | --- | --- |
-| AFF 注册 | [使用邀请码注册](https://pin.dianping.men/auth/register?code=vyMwqgOF) | 邀请码 `vyMwqgOF` |
+| AFF 注册 | [立即注册](https://airport.trade/phantom) | 邀请码 `vyMwqgOF`，自动测速最快线路 |
+| 官网入口 | [智能测速入口](https://airport.trade/phantom/official) | 浏览器并发测速可用线路，自动跳转官网 |
 | 普通注册 | [直接注册](https://pin.dianping.men/auth/register) | 不使用邀请码 |
 | 控制台 | [Phantom Dashboard](https://pin.dianping.men/app/dashboard) | 登录后查看套餐、订阅和账户信息 |
 

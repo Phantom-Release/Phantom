@@ -7,7 +7,8 @@ const latest=c=>c.observations.at(-1);
 const sameValue=(a,b)=>a?.value!==undefined&&b?.value!==undefined&&JSON.stringify(a.value)===JSON.stringify(b.value);
 const badge=o=>`<span class="evidence-badge ${o.status}">${esc(db.statusLabels[o.status])}</span>`;
 const nav=[['index.html','概览'],['plans.html','套餐与注册'],['trial.html','试用与节点'],['windows-client.html','配置客户端'],['network-troubleshooting.html','连接排障'],['evidence.html','事实与变化记录'],['about.html','来源与返佣说明']];
-const AFF_URL='https://pin.dianping.men/auth/register?code=vyMwqgOF';
+const AFF_URL='https://airport.trade/phantom';
+const OFFICIAL_URL='https://airport.trade/phantom/official';
 const header=file=>{
  const top=`<header class="site-header"><div class="shell header-inner"><a class="wordmark" href="./"><img class="mark" src="assets/phantom-logo.png?v=20261104" width="38" height="38" alt=""/><span>Phantom<small>1 元机场 · 套餐与使用指南</small></span></a><nav class="main-nav" aria-label="主导航">${file==='index.html'?'<a href="#services">服务</a><a href="#plans">套餐</a><a href="#faq">常见问题</a>':'<a href="plans.html">套餐</a><a href="windows-client.html">客户端</a>'}<a class="nav-register" data-aff="navigation" href="${AFF_URL}" rel="sponsored nofollow">邀请码注册 ↗</a></nav></div></header>`;
  if(file==='index.html')return top;
@@ -15,7 +16,7 @@ const header=file=>{
 };
 const baseline=read('index.html');
 const head=baseline.slice(0,baseline.indexOf('<body'));
-const footer=baseline.slice(baseline.indexOf('<footer'),baseline.indexOf('<script defer'));
+const footer=`<footer class="site-footer">\n<div class="shell footer-inner"><div><a class="footer-brand" href="./">Phantom 1 元机场</a><p>由 Phantom-Release 维护 · <a href="about.html">资料来源与返佣说明</a></p></div>\n<nav aria-label="页脚导航"><a href="plans.html">套餐价格</a><a href="windows-client.html">客户端教程</a><a href="network-troubleshooting.html">连接排障</a><a rel="sponsored nofollow" href="${OFFICIAL_URL}">官网入口</a><a href="https://github.com/Phantom-Release/Phantom">GitHub 仓库</a><a href="https://github.com/Phantom-Release/Phantom/issues">反馈更正</a></nav></div>\n</footer>`;
 const note=(file)=>`<aside class="verification-note shell" aria-label="本页证据范围"><strong>本页证据范围</strong><p>${file==='plans.html'?'套餐价格与月流量于 2026-11-04 在 Edge 核对；带宽单位待核查。试用来自 2026-10-28 用户确认；签到规则于 2026-11-04 由用户更新，未实测到账。':file==='trial.html'?'50 条节点统计属于历史汇总，未重新获取订阅；试用权益来自用户确认，仍待官方复核。地区标签不等于服务器物理位置。':file==='windows-client.html'?'2026-11-04 已在 Edge 核对官方教程目录。未验证安装包、版本兼容性或实际连接表现。':file==='network-troubleshooting.html'?'以下步骤用于缩小故障范围，不是故障原因的实测结论；IPv6 线索来自历史配置。': '来源状态、历史记录和后续核查方法已集中列出。'} <a href="evidence.html">查看逐项记录与核查方法 →</a></p></aside>`;
 const planCards=['scorpio','aquarius','gemini'].map((id,index)=>{
  const c=db.claims.find(c=>c.id===id),o=latest(c),name=c.title.replace('月付套餐','');
@@ -38,7 +39,8 @@ for(const file of readdirSync('.').filter(f=>f.endsWith('.html'))){let html=read
 html=html.replace(/<aside class="guide-sidebar"[\s\S]*?<\/aside>/,'').replace(/<body class="[^"]*">/,'<body class="docs">').replace(/<header class="site-header">[\s\S]*?<\/header>/,header(file));
 html=html.replace(/<aside class="verification-note shell"[\s\S]*?<\/aside>/,'').replace('</main>',`${note(file)}</main>`);
 if(file==='plans.html')html=html.replaceAll('套餐资料核验于 2026-10-28','套餐价格与月流量核验于 2026-11-04');
-if(file==='plans.html')html=html.replace('class="button primary" href="https://pin.dianping.men/app/plan"','class="button secondary" href="https://pin.dianping.men/app/plan"').replace('class="button secondary" href="https://pin.dianping.men/auth/register?code=vyMwqgOF"','class="button primary" data-aff="plans-hero" href="https://pin.dianping.men/auth/register?code=vyMwqgOF"').replace('class="plan-register" href="https://pin.dianping.men/auth/register?code=vyMwqgOF"','class="plan-register" data-aff="plans-register" href="https://pin.dianping.men/auth/register?code=vyMwqgOF"');
+if(file==='plans.html')html=html.replace('class="button primary" href="https://pin.dianping.men/app/plan"','class="button secondary" href="https://pin.dianping.men/app/plan"').replace('class="button secondary" href="https://pin.dianping.men/auth/register?code=vyMwqgOF"',`class="button primary" data-aff="plans-hero" href="${AFF_URL}"`).replace('class="plan-register" href="https://pin.dianping.men/auth/register?code=vyMwqgOF"',`class="plan-register" data-aff="plans-register" href="${AFF_URL}"`);
+html=html.replace(/<footer class="site-footer">[\s\S]*?<\/footer>/,footer);
 if(file==='windows-client.html')html=html.replaceAll('2026 年 10 月 28 日','2026 年 11 月 4 日').replace('datetime="2026-10-28">2026 年 11 月 4 日','datetime="2026-11-04">2026 年 11 月 4 日');
 // Attach nearby provenance to legacy rights statements, including repeated mentions.
 html=html.replace(/(<p(?: [^>]*)?>)([\s\S]*?)(<\/p>)/g,(m,a,b,z)=> /(?:2 天|2G)/.test(b)&&!b.includes('inline-provenance')&&!b.includes('本页证据')?`${a}${b} <span class="inline-provenance"><a href="evidence.html#${b.includes('签到')?'checkin':'trial'}">[用户确认 · 待复核]</a></span>${z}`:m);
@@ -50,7 +52,7 @@ html=html.replace(/<link\b[^>]*href="https:\/\/(?:fonts\.googleapis\.com|font\.s
 html=html.replace(/<link href="assets\/phantom-(?:mark\.svg|source\.ico)[^"]*" rel="icon" type="[^"]*"\/>/,'<link href="assets/phantom-source.ico?v=20261104" rel="icon" type="image/x-icon"/>');
 html=html.replace('</head>','<link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://font.sec.miui.com" crossorigin/><link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"/><link href="https://font.sec.miui.com/font/css?family=MiSans:400,500,600,700:Chinese_Simplify,Chinese_Traditional,Latin&display=swap" rel="stylesheet"/><link href="assets/landing.css?v=20261104-aff" rel="stylesheet"/><link href="assets/fonts.css?v=20261104-brand" rel="stylesheet"/></head>');
 if(file==='index.html')html=html.replace('<body class="docs">','<body class="landing">');
-for(const match of [...html.matchAll(/auth\/register\?code=([A-Za-z0-9]+)/g)])html=html.replaceAll(match[1],new URL(AFF_URL).searchParams.get('code'));
+html=html.replaceAll(/https:\/\/pin\.dianping\.men\/auth\/register\?code=[A-Za-z0-9]+/g,AFF_URL);
 const canonical='https://phantom.jichang.space/'+(file==='index.html'?'':file);
 html=html.replaceAll('https://phantom-release.github.io/Phantom/','https://phantom.jichang.space/');
 html=html.replace(/<link href="[^"]*" rel="canonical"\/>/,`<link href="${canonical}" rel="canonical"/>`).replace(/<meta content="[^"]*" property="og:url"\/>/,`<meta content="${canonical}" property="og:url"/>`);
